@@ -1,15 +1,21 @@
 workflowVersion: 1.0.0
-speakeasyVersion: v1.606.10
+speakeasyVersion: latest
 sources:
     mistral-azure-source:
         inputs:
-            - location: registry.speakeasyapi.dev/mistral-dev/mistral-dev/mistral-openapi-azure:main
+            - location: /Users/ivangorshkov/speakeasy/repos/custom-code-test/mistral-specs/azure/openapi/bundle/openapi.yaml
+        registry:
+            location: registry.speakeasyapi.dev/ian/ian/mistral-azure-source
     mistral-google-cloud-source:
         inputs:
-            - location: registry.speakeasyapi.dev/mistral-dev/mistral-dev/mistral-openapi-google-cloud:main
+            - location: /Users/ivangorshkov/speakeasy/repos/custom-code-test/mistral-specs/gc/openapi/bundle/openapi.yaml
+        registry:
+            location: registry.speakeasyapi.dev/ian/ian/mistral-google-cloud-source
     mistral-openapi:
         inputs:
-            - location: registry.speakeasyapi.dev/mistral-dev/mistral-dev/mistral-openapi:main
+            - location: /Users/ivangorshkov/speakeasy/repos/custom-code-test/mistral-specs/full/openapi/bundle/openapi.yaml
+        registry:
+            location: registry.speakeasyapi.dev/ian/ian/mistral-openapi
 targets:
     mistralai-azure-sdk:
         target: typescript
@@ -20,7 +26,7 @@ targets:
                 token: $npm_token
         codeSamples:
             registry:
-                location: registry.speakeasyapi.dev/mistral-dev/mistral-dev/mistral-openapi-azure-code-samples
+                location: registry.speakeasyapi.dev/mistral-dev/mistral-dev/mistral-openapi-azure-typescript-code-samples
             blocking: false
     mistralai-gcp-sdk:
         target: typescript
@@ -31,7 +37,7 @@ targets:
                 token: $npm_token
         codeSamples:
             registry:
-                location: registry.speakeasyapi.dev/mistral-dev/mistral-dev/mistral-openapi-google-cloud-code-samples
+                location: registry.speakeasyapi.dev/mistral-dev/mistral-dev/mistral-openapi-google-cloud-typescript-code-samples
             blocking: false
     mistralai-sdk:
         target: typescript
@@ -41,5 +47,5 @@ targets:
                 token: $npm_token
         codeSamples:
             registry:
-                location: registry.speakeasyapi.dev/mistral-dev/mistral-dev/mistral-openapi-code-samples
+                location: registry.speakeasyapi.dev/mistral-dev/mistral-dev/mistral-openapi-typescript-code-samples
             blocking: false

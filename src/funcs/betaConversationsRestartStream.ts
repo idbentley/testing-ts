@@ -174,13 +174,17 @@ async function $do(
   >(
     M.sse(
       200,
-      z.instanceof(ReadableStream<Uint8Array>).transform(stream => {
-        return new EventStream(stream, rawEvent => {
-          return {
-            value: components.ConversationEvents$inboundSchema.parse(rawEvent),
-          };
-        });
-      }),
+      z
+        .instanceof(ReadableStream<Uint8Array>)
+        .transform(stream => {
+          return new EventStream(stream, rawEvent => {
+            return {
+              value: components.ConversationEvents$inboundSchema.parse(
+                rawEvent,
+              ),
+            };
+          });
+        }),
     ),
     M.jsonErr(422, errors.HTTPValidationError$inboundSchema),
     M.fail("4XX"),
