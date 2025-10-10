@@ -11,13 +11,13 @@ management:
   repoSubDirectory: packages/mistralai-azure
   installationURL: https://gitpkg.now.sh/mistralai/client-ts/packages/mistralai-azure
   published: true
-  customCodeCommitHash: a9ddb4cc982ddd55a534b3d7c1a92b66b036a557
+  customCodeCommitHash: 66d1dfefe652b419569f7bf5b059915fedd55bb7
   customCodePatch: |
     diff --git a/packages/mistralai-azure/src/models/components/ocrrequest.ts b/packages/mistralai-azure/src/models/components/ocrrequest.ts
-    index bc93350..bffa22b 100644
+    index bc93350..198f24f 100644
     --- a/packages/mistralai-azure/src/models/components/ocrrequest.ts
     +++ b/packages/mistralai-azure/src/models/components/ocrrequest.ts
-    @@ -49,7 +49,7 @@ export type OCRRequest = {
+    @@ -49,11 +49,11 @@ export type OCRRequest = {
         */
        pages?: Array<number> | null | undefined;
        /**
@@ -25,6 +25,11 @@ management:
     +   * custom code
         */
        includeImageBase64?: boolean | null | undefined;
+       /**
+    -   * Max images to extract
+    +   * custom code 2
+        */
+       imageLimit?: number | null | undefined;
        /**
 features:
   typescript:
