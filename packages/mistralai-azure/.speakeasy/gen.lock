@@ -5,8 +5,8 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 0.0.1
   generationVersion: 2.711.1
-  releaseVersion: 1.7.1
-  configChecksum: d1fcffa7290bbbcaa2c286d88cb4094c
+  releaseVersion: 1.7.2
+  configChecksum: 58d76dbf03f4610e303c5e525128720c
   repoURL: https://github.com/mistralai/client-ts.git
   repoSubDirectory: packages/mistralai-azure
   installationURL: https://gitpkg.now.sh/mistralai/client-ts/packages/mistralai-azure
