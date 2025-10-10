@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: 01e8a40b-3df3-4d9a-9501-2eb9e0d26c05
 management:
-  docChecksum: 9899c2ee1a08e51ecc35df49bb5fd298
+  docChecksum: e4287135fdd4209eb3cfeef6ca4e0fbc
   docVersion: 1.0.0
   speakeasyVersion: 0.0.1
   generationVersion: 2.711.1
-  releaseVersion: 1.7.0
-  configChecksum: 9d7bdb018edaad3a15052dea1f2389d2
+  releaseVersion: 1.7.1
+  configChecksum: d1fcffa7290bbbcaa2c286d88cb4094c
   repoURL: https://github.com/mistralai/client-ts.git
   repoSubDirectory: packages/mistralai-azure
   installationURL: https://gitpkg.now.sh/mistralai/client-ts/packages/mistralai-azure
