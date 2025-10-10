@@ -49,7 +49,7 @@ export type OCRRequest = {
    */
   pages?: Array<number> | null | undefined;
   /**
-   * spec change
+   * custom code
    */
   includeImageBase64?: boolean | null | undefined;
   /**
