@@ -24,7 +24,7 @@ import {
 export type ToolChoice = {
   type?: ToolTypes | undefined;
   /**
-   * this restriction of `Function` is used to select a specific function to call
+   * spec change
    */
   function: FunctionName;
 };

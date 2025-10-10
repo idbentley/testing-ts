@@ -245,6 +245,7 @@ We have dedicated SDKs for the following providers:
 * [list](docs/sdks/mistralagents/README.md#list) - List agent entities.
 * [get](docs/sdks/mistralagents/README.md#get) - Retrieve an agent entity.
 * [update](docs/sdks/mistralagents/README.md#update) - Update an agent entity.
+* [delete](docs/sdks/mistralagents/README.md#delete) - Delete an agent entity.
 * [updateVersion](docs/sdks/mistralagents/README.md#updateversion) - Update an agent version.
 
 #### [beta.conversations](docs/sdks/conversations/README.md)
@@ -252,6 +253,7 @@ We have dedicated SDKs for the following providers:
 * [start](docs/sdks/conversations/README.md#start) - Create a conversation and append entries to it.
 * [list](docs/sdks/conversations/README.md#list) - List all created conversations.
 * [get](docs/sdks/conversations/README.md#get) - Retrieve a conversation information.
+* [delete](docs/sdks/conversations/README.md#delete) - Delete a conversation.
 * [append](docs/sdks/conversations/README.md#append) - Append new entries to an existing conversation.
 * [getHistory](docs/sdks/conversations/README.md#gethistory) - Retrieve all entries in a conversation.
 * [getMessages](docs/sdks/conversations/README.md#getmessages) - Retrieve all messages in a conversation.
@@ -376,7 +378,6 @@ async function run() {
   });
 
   for await (const event of result) {
-    // Handle the event
     console.log(event);
   }
 }
@@ -555,7 +556,7 @@ run();
 
 
 **Inherit from [`MistralError`](./src/models/errors/mistralerror.ts)**:
-* [`HTTPValidationError`](./src/models/errors/httpvalidationerror.ts): Validation Error. Status code `422`. Applicable to 47 of 68 methods.*
+* [`HTTPValidationError`](./src/models/errors/httpvalidationerror.ts): Validation Error. Status code `422`. Applicable to 49 of 70 methods.*
 * [`ResponseValidationError`](./src/models/errors/responsevalidationerror.ts): Type mismatch between the data returned from the server and the structure expected by the SDK. See `error.rawValue` for the raw value and `error.pretty()` for a nicely formatted multi-line string.
 
 </details>
@@ -661,7 +662,7 @@ httpClient.addHook("requestError", (error, request) => {
   console.groupEnd();
 });
 
-const sdk = new Mistral({ httpClient });
+const sdk = new Mistral({ httpClient: httpClient });
 ```
 <!-- End Custom HTTP Client [http-client] -->
 
@@ -726,12 +727,14 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`batchJobsGet`](docs/sdks/mistraljobs/README.md#get) - Get Batch Job
 - [`batchJobsList`](docs/sdks/mistraljobs/README.md#list) - Get Batch Jobs
 - [`betaAgentsCreate`](docs/sdks/mistralagents/README.md#create) - Create a agent that can be used within a conversation.
+- [`betaAgentsDelete`](docs/sdks/mistralagents/README.md#delete) - Delete an agent entity.
 - [`betaAgentsGet`](docs/sdks/mistralagents/README.md#get) - Retrieve an agent entity.
 - [`betaAgentsList`](docs/sdks/mistralagents/README.md#list) - List agent entities.
 - [`betaAgentsUpdate`](docs/sdks/mistralagents/README.md#update) - Update an agent entity.
 - [`betaAgentsUpdateVersion`](docs/sdks/mistralagents/README.md#updateversion) - Update an agent version.
 - [`betaConversationsAppend`](docs/sdks/conversations/README.md#append) - Append new entries to an existing conversation.
 - [`betaConversationsAppendStream`](docs/sdks/conversations/README.md#appendstream) - Append new entries to an existing conversation.
+- [`betaConversationsDelete`](docs/sdks/conversations/README.md#delete) - Delete a conversation.
 - [`betaConversationsGet`](docs/sdks/conversations/README.md#get) - Retrieve a conversation information.
 - [`betaConversationsGetHistory`](docs/sdks/conversations/README.md#gethistory) - Retrieve all entries in a conversation.
 - [`betaConversationsGetMessages`](docs/sdks/conversations/README.md#getmessages) - Retrieve all messages in a conversation.

@@ -199,15 +199,17 @@ async function $do(
   >(
     M.sse(
       200,
-      z.instanceof(ReadableStream<Uint8Array>).transform(stream => {
-        return new EventStream(stream, rawEvent => {
-          return {
-            value: components.TranscriptionStreamEvents$inboundSchema.parse(
-              rawEvent,
-            ),
-          };
-        });
-      }),
+      z
+        .instanceof(ReadableStream<Uint8Array>)
+        .transform(stream => {
+          return new EventStream(stream, rawEvent => {
+            return {
+              value: components.TranscriptionStreamEvents$inboundSchema.parse(
+                rawEvent,
+              ),
+            };
+          });
+        }),
     ),
     M.fail("4XX"),
     M.fail("5XX"),

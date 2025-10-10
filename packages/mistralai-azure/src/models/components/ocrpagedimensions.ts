@@ -9,7 +9,7 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type OCRPageDimensions = {
   /**
-   * Dots per inch of the page-image
+   * spec change
    */
   dpi: number;
   /**

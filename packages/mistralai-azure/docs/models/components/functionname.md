@@ -1,6 +1,6 @@
 # FunctionName
 
-this restriction of `Function` is used to select a specific function to call
+spec change
 
 ## Example Usage
 

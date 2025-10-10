@@ -6,7 +6,7 @@
 import { DocumentURLChunk } from "@mistralai/mistralai-azure/models/components";
 
 let value: DocumentURLChunk = {
-  documentUrl: "https://elliptical-fog.org",
+  documentUrl: "https://other-reach.net",
 };
 ```
 
@@ -15,5 +15,5 @@ let value: DocumentURLChunk = {
 | Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        |
 | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | `documentUrl`                                                                      | *string*                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |
-| `documentName`                                                                     | *string*                                                                           | :heavy_minus_sign:                                                                 | The filename of the document                                                       |
+| `documentName`                                                                     | *string*                                                                           | :heavy_minus_sign:                                                                 | spec change                                                                        |
 | `type`                                                                             | [components.DocumentURLChunkType](../../models/components/documenturlchunktype.md) | :heavy_minus_sign:                                                                 | N/A                                                                                |

@@ -1,6 +1,6 @@
 # ChatCompletionRequestStop
 
-Stop generation if this token is detected. Or if one of these tokens is detected when providing an array
+conflict
 
 
 ## Supported Types
@@ -15,7 +15,8 @@ const value: string = "<value>";
 
 ```typescript
 const value: string[] = [
-  "<value>",
+  "<value 1>",
+  "<value 2>",
 ];
 ```
 

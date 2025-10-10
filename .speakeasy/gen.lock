@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: 81b65c50-f2e3-40a3-bd65-346524007b3d
 management:
-  docChecksum: c3693e4872a0785b2ed46c59a8464804
+  docChecksum: 24b4ae10dccff8005953ef10e833b779
   docVersion: 1.0.0
-  speakeasyVersion: 1.606.10
-  generationVersion: 2.687.13
-  releaseVersion: 1.10.0
-  configChecksum: 77a96c5f477c3a6c50078fd36c795d9e
+  speakeasyVersion: 0.0.1
+  generationVersion: 2.711.1
+  releaseVersion: 1.10.1
+  configChecksum: 2704bfd334b1247518938ae080f81c30
   repoURL: https://github.com/mistralai/client-ts.git
   installationURL: https://github.com/mistralai/client-ts
   published: true
@@ -15,15 +15,15 @@ features:
     additionalDependencies: 0.1.0
     additionalProperties: 0.1.1
     constsAndDefaults: 0.1.12
-    core: 3.21.20
+    core: 3.21.23
     customCodeRegions: 0.1.0
     defaultEnabledRetries: 0.1.0
-    devContainers: 2.90.0
+    devContainers: 2.90.1
     downloadStreams: 0.1.1
     enumUnions: 0.1.0
     envVarSecurityUsage: 0.1.2
     examples: 2.82.3
-    globalSecurity: 2.82.13
+    globalSecurity: 2.82.14
     globalSecurityCallbacks: 0.1.0
     globalSecurityFlattening: 0.1.0
     globalServerURLs: 2.82.5
@@ -34,7 +34,7 @@ features:
     responseFormat: 0.2.3
     retries: 2.83.0
     sdkHooks: 0.3.0
-    serverEvents: 0.1.8
+    serverEvents: 0.1.10
     serverEventsSentinels: 0.1.0
     serverIDs: 2.81.2
     unions: 2.85.11
@@ -388,12 +388,14 @@ generatedFiles:
   - docs/models/components/websearchtool.md
   - docs/models/components/websearchtooltype.md
   - docs/models/errors/httpvalidationerror.md
+  - docs/models/operations/agentsapiv1agentsdeleterequest.md
   - docs/models/operations/agentsapiv1agentsgetrequest.md
   - docs/models/operations/agentsapiv1agentslistrequest.md
   - docs/models/operations/agentsapiv1agentsupdaterequest.md
   - docs/models/operations/agentsapiv1agentsupdateversionrequest.md
   - docs/models/operations/agentsapiv1conversationsappendrequest.md
   - docs/models/operations/agentsapiv1conversationsappendstreamrequest.md
+  - docs/models/operations/agentsapiv1conversationsdeleterequest.md
   - docs/models/operations/agentsapiv1conversationsgetrequest.md
   - docs/models/operations/agentsapiv1conversationsgetresponsev1conversationsget.md
   - docs/models/operations/agentsapiv1conversationshistoryrequest.md
@@ -479,12 +481,14 @@ generatedFiles:
   - src/funcs/batchJobsGet.ts
   - src/funcs/batchJobsList.ts
   - src/funcs/betaAgentsCreate.ts
+  - src/funcs/betaAgentsDelete.ts
   - src/funcs/betaAgentsGet.ts
   - src/funcs/betaAgentsList.ts
   - src/funcs/betaAgentsUpdate.ts
   - src/funcs/betaAgentsUpdateVersion.ts
   - src/funcs/betaConversationsAppend.ts
   - src/funcs/betaConversationsAppendStream.ts
+  - src/funcs/betaConversationsDelete.ts
   - src/funcs/betaConversationsGet.ts
   - src/funcs/betaConversationsGetHistory.ts
   - src/funcs/betaConversationsGetMessages.ts
@@ -759,12 +763,14 @@ generatedFiles:
   - src/models/errors/responsevalidationerror.ts
   - src/models/errors/sdkerror.ts
   - src/models/errors/sdkvalidationerror.ts
+  - src/models/operations/agentsapiv1agentsdelete.ts
   - src/models/operations/agentsapiv1agentsget.ts
   - src/models/operations/agentsapiv1agentslist.ts
   - src/models/operations/agentsapiv1agentsupdate.ts
   - src/models/operations/agentsapiv1agentsupdateversion.ts
   - src/models/operations/agentsapiv1conversationsappend.ts
   - src/models/operations/agentsapiv1conversationsappendstream.ts
+  - src/models/operations/agentsapiv1conversationsdelete.ts
   - src/models/operations/agentsapiv1conversationsget.ts
   - src/models/operations/agentsapiv1conversationshistory.ts
   - src/models/operations/agentsapiv1conversationslist.ts
@@ -1478,5 +1484,21 @@ examples:
     speakeasy-default-audio-api-v1-transcriptions-post-stream:
       requestBody:
         multipart/form-data: {"model": "Camry", "stream": true}
+  agents_api_v1_conversations_delete:
+    speakeasy-default-agents-api-v1-conversations-delete:
+      parameters:
+        path:
+          conversation_id: "<id>"
+      responses:
+        "422":
+          application/json: {}
+  agents_api_v1_agents_delete:
+    speakeasy-default-agents-api-v1-agents-delete:
+      parameters:
+        path:
+          agent_id: "<id>"
+      responses:
+        "422":
+          application/json: {}
 examplesVersion: 1.0.2
 generatedTests: {}

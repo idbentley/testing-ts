@@ -8,7 +8,7 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 /**
- * this restriction of `Function` is used to select a specific function to call
+ * spec change
  */
 export type FunctionName = {
   name: string;

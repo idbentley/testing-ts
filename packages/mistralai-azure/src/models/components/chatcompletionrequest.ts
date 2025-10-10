@@ -67,33 +67,33 @@ import {
 } from "./usermessage.js";
 
 /**
- * Stop generation if this token is detected. Or if one of these tokens is detected when providing an array
+ * conflict
  */
 export type ChatCompletionRequestStop = string | Array<string>;
 
 export type ChatCompletionRequestMessages =
   | (SystemMessage & { role: "system" })
+  | (ToolMessage & { role: "tool" })
   | (UserMessage & { role: "user" })
-  | (AssistantMessage & { role: "assistant" })
-  | (ToolMessage & { role: "tool" });
+  | (AssistantMessage & { role: "assistant" });
 
 export type ChatCompletionRequestToolChoice = ToolChoice | ToolChoiceEnum;
 
 export type ChatCompletionRequest = {
   /**
-   * The ID of the model to use for this request.
+   * spec conflict
    */
   model?: string | undefined;
   /**
-   * What sampling temperature to use, we recommend between 0.0 and 0.7. Higher values like 0.7 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. We generally recommend altering this or `top_p` but not both. The default value varies depending on the model you are targeting. Call the `/models` endpoint to retrieve the appropriate value.
+   * spec change
    */
   temperature?: number | null | undefined;
   /**
-   * Nucleus sampling, where the model considers the results of the tokens with `top_p` probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered. We generally recommend altering this or `temperature` but not both.
+   * spec change
    */
   topP?: number | undefined;
   /**
-   * The maximum number of tokens to generate in the completion. The token count of your prompt plus `max_tokens` cannot exceed the model's context length.
+   * spec change
    */
   maxTokens?: number | null | undefined;
   /**
@@ -101,41 +101,41 @@ export type ChatCompletionRequest = {
    */
   stream?: boolean | undefined;
   /**
-   * Stop generation if this token is detected. Or if one of these tokens is detected when providing an array
+   * conflict
    */
   stop?: string | Array<string> | undefined;
   /**
-   * The seed to use for random sampling. If set, different calls will generate deterministic results.
+   * spec
    */
   randomSeed?: number | null | undefined;
   /**
-   * The prompt(s) to generate completions for, encoded as a list of dict with role and content.
+   * spec change
    */
   messages: Array<
     | (SystemMessage & { role: "system" })
+    | (ToolMessage & { role: "tool" })
     | (UserMessage & { role: "user" })
     | (AssistantMessage & { role: "assistant" })
-    | (ToolMessage & { role: "tool" })
   >;
   responseFormat?: ResponseFormat | undefined;
   tools?: Array<Tool> | null | undefined;
   toolChoice?: ToolChoice | ToolChoiceEnum | undefined;
   /**
-   * presence_penalty determines how much the model penalizes the repetition of words or phrases. A higher presence penalty encourages the model to use a wider variety of words and phrases, making the output more diverse and creative.
+   * spec change
    */
   presencePenalty?: number | undefined;
   /**
-   * frequency_penalty penalizes the repetition of words based on their frequency in the generated text. A higher frequency penalty discourages the model from repeating words that have already appeared frequently in the output, promoting diversity and reducing repetition.
+   * spec change
    */
   frequencyPenalty?: number | undefined;
   /**
-   * Number of completions to return for each request, input tokens are only billed once.
+   * spec change
    */
   n?: number | null | undefined;
   prediction?: Prediction | undefined;
   parallelToolCalls?: boolean | undefined;
   /**
-   * Allows toggling between the reasoning mode and no system prompt. When set to `reasoning` the system prompt for reasoning models will be used.
+   * spec change
    */
   promptMode?: MistralPromptMode | null | undefined;
   /**
@@ -203,6 +203,9 @@ export const ChatCompletionRequestMessages$inboundSchema: z.ZodType<
       role: v.role,
     })),
   ),
+  ToolMessage$inboundSchema.and(
+    z.object({ role: z.literal("tool") }).transform((v) => ({ role: v.role })),
+  ),
   UserMessage$inboundSchema.and(
     z.object({ role: z.literal("user") }).transform((v) => ({ role: v.role })),
   ),
@@ -211,17 +214,14 @@ export const ChatCompletionRequestMessages$inboundSchema: z.ZodType<
       role: v.role,
     })),
   ),
-  ToolMessage$inboundSchema.and(
-    z.object({ role: z.literal("tool") }).transform((v) => ({ role: v.role })),
-  ),
 ]);
 
 /** @internal */
 export type ChatCompletionRequestMessages$Outbound =
   | (SystemMessage$Outbound & { role: "system" })
+  | (ToolMessage$Outbound & { role: "tool" })
   | (UserMessage$Outbound & { role: "user" })
-  | (AssistantMessage$Outbound & { role: "assistant" })
-  | (ToolMessage$Outbound & { role: "tool" });
+  | (AssistantMessage$Outbound & { role: "assistant" });
 
 /** @internal */
 export const ChatCompletionRequestMessages$outboundSchema: z.ZodType<
@@ -234,6 +234,9 @@ export const ChatCompletionRequestMessages$outboundSchema: z.ZodType<
       role: v.role,
     })),
   ),
+  ToolMessage$outboundSchema.and(
+    z.object({ role: z.literal("tool") }).transform((v) => ({ role: v.role })),
+  ),
   UserMessage$outboundSchema.and(
     z.object({ role: z.literal("user") }).transform((v) => ({ role: v.role })),
   ),
@@ -241,9 +244,6 @@ export const ChatCompletionRequestMessages$outboundSchema: z.ZodType<
     z.object({ role: z.literal("assistant") }).transform((v) => ({
       role: v.role,
     })),
-  ),
-  ToolMessage$outboundSchema.and(
-    z.object({ role: z.literal("tool") }).transform((v) => ({ role: v.role })),
   ),
 ]);
 
@@ -352,6 +352,11 @@ export const ChatCompletionRequest$inboundSchema: z.ZodType<
           role: v.role,
         })),
       ),
+      ToolMessage$inboundSchema.and(
+        z.object({ role: z.literal("tool") }).transform((v) => ({
+          role: v.role,
+        })),
+      ),
       UserMessage$inboundSchema.and(
         z.object({ role: z.literal("user") }).transform((v) => ({
           role: v.role,
@@ -359,11 +364,6 @@ export const ChatCompletionRequest$inboundSchema: z.ZodType<
       ),
       AssistantMessage$inboundSchema.and(
         z.object({ role: z.literal("assistant") }).transform((v) => ({
-          role: v.role,
-        })),
-      ),
-      ToolMessage$inboundSchema.and(
-        z.object({ role: z.literal("tool") }).transform((v) => ({
           role: v.role,
         })),
       ),
@@ -406,9 +406,9 @@ export type ChatCompletionRequest$Outbound = {
   random_seed?: number | null | undefined;
   messages: Array<
     | (SystemMessage$Outbound & { role: "system" })
+    | (ToolMessage$Outbound & { role: "tool" })
     | (UserMessage$Outbound & { role: "user" })
     | (AssistantMessage$Outbound & { role: "assistant" })
-    | (ToolMessage$Outbound & { role: "tool" })
   >;
   response_format?: ResponseFormat$Outbound | undefined;
   tools?: Array<Tool$Outbound> | null | undefined;
@@ -442,6 +442,11 @@ export const ChatCompletionRequest$outboundSchema: z.ZodType<
           role: v.role,
         })),
       ),
+      ToolMessage$outboundSchema.and(
+        z.object({ role: z.literal("tool") }).transform((v) => ({
+          role: v.role,
+        })),
+      ),
       UserMessage$outboundSchema.and(
         z.object({ role: z.literal("user") }).transform((v) => ({
           role: v.role,
@@ -449,11 +454,6 @@ export const ChatCompletionRequest$outboundSchema: z.ZodType<
       ),
       AssistantMessage$outboundSchema.and(
         z.object({ role: z.literal("assistant") }).transform((v) => ({
-          role: v.role,
-        })),
-      ),
-      ToolMessage$outboundSchema.and(
-        z.object({ role: z.literal("tool") }).transform((v) => ({
           role: v.role,
         })),
       ),

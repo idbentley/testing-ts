@@ -17,7 +17,7 @@ export type DocumentURLChunkType = ClosedEnum<typeof DocumentURLChunkType>;
 export type DocumentURLChunk = {
   documentUrl: string;
   /**
-   * The filename of the document
+   * spec change
    */
   documentName?: string | null | undefined;
   type?: DocumentURLChunkType | undefined;
