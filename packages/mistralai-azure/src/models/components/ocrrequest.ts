@@ -49,11 +49,11 @@ export type OCRRequest = {
    */
   pages?: Array<number> | null | undefined;
   /**
-   * custom code
+   * spec change
    */
   includeImageBase64?: boolean | null | undefined;
   /**
-   * custom code 2
+   * spec change 2
    */
   imageLimit?: number | null | undefined;
   /**

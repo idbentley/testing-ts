@@ -5,8 +5,8 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 0.0.1
   generationVersion: 2.711.1
-  releaseVersion: 2.0.1
-  configChecksum: b75fed82dd0c490247cac8d7e3addb24
+  releaseVersion: 2.0.2
+  configChecksum: 916ad2d8e041fe7c0f75e639e999f275
   repoURL: https://github.com/mistralai/client-ts.git
   repoSubDirectory: packages/mistralai-gcp
   installationURL: https://gitpkg.now.sh/mistralai/client-ts/packages/mistralai-gcp

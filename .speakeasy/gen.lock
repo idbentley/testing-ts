@@ -5,8 +5,8 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 0.0.1
   generationVersion: 2.711.1
-  releaseVersion: 1.10.3
-  configChecksum: 18143ba330347ad0cab0fd921cc95f6f
+  releaseVersion: 1.10.4
+  configChecksum: ba9f3ba9bed01ac9670f468c1664696e
   repoURL: https://github.com/mistralai/client-ts.git
   installationURL: https://github.com/mistralai/client-ts
   published: true
