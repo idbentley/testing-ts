@@ -11,10 +11,34 @@ management:
   repoSubDirectory: packages/mistralai-azure
   installationURL: https://gitpkg.now.sh/mistralai/client-ts/packages/mistralai-azure
   published: true
-  customCodeCommitHash: 66d1dfefe652b419569f7bf5b059915fedd55bb7
+  customCodeCommitHash: cbda3393930daa7e5be0d0049c55f34cc03704ca
   customCodePatch: |
+    diff --git a/packages/mistralai-azure/.speakeasy/temp_patch.patch b/packages/mistralai-azure/.speakeasy/temp_patch.patch
+    index 9485e97..0e77dae 100644
+    --- a/packages/mistralai-azure/.speakeasy/temp_patch.patch
+    +++ b/packages/mistralai-azure/.speakeasy/temp_patch.patch
+    @@ -1,8 +1,8 @@
+     diff --git a/packages/mistralai-azure/src/models/components/ocrrequest.ts b/packages/mistralai-azure/src/models/components/ocrrequest.ts
+    -index bc93350..bffa22b 100644
+    +index bc93350..198f24f 100644
+     --- a/packages/mistralai-azure/src/models/components/ocrrequest.ts
+     +++ b/packages/mistralai-azure/src/models/components/ocrrequest.ts
+    -@@ -49,7 +49,7 @@ export type OCRRequest = {
+    +@@ -49,11 +49,11 @@ export type OCRRequest = {
+         */
+        pages?: Array<number> | null | undefined;
+        /**
+    @@ -11,3 +11,8 @@ index bc93350..bffa22b 100644
+         */
+        includeImageBase64?: boolean | null | undefined;
+        /**
+    +-   * Max images to extract
+    ++   * custom code 2
+    +    */
+    +   imageLimit?: number | null | undefined;
+    +   /**
     diff --git a/packages/mistralai-azure/src/models/components/ocrrequest.ts b/packages/mistralai-azure/src/models/components/ocrrequest.ts
-    index bc93350..198f24f 100644
+    index e312572..198f24f 100644
     --- a/packages/mistralai-azure/src/models/components/ocrrequest.ts
     +++ b/packages/mistralai-azure/src/models/components/ocrrequest.ts
     @@ -49,11 +49,11 @@ export type OCRRequest = {
@@ -26,7 +50,7 @@ management:
         */
        includeImageBase64?: boolean | null | undefined;
        /**
-    -   * Max images to extract
+    -   * spec change 2
     +   * custom code 2
         */
        imageLimit?: number | null | undefined;
